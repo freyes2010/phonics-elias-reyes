@@ -1,0 +1,562 @@
+[
+  {
+    "lesson": "short-i",
+    "word": "wig",
+    "image": "assets/short-i-01.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "lid",
+    "image": "assets/short-i-02.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "pink",
+    "image": "assets/short-i-03.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "fish",
+    "image": "assets/short-i-04.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "six",
+    "image": "assets/short-i-05.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "list",
+    "image": "assets/short-i-06.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "crib",
+    "image": "assets/short-i-07.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "swim",
+    "image": "assets/short-i-08.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "fin",
+    "image": "assets/short-i-09.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "brick",
+    "image": "assets/short-i-10.jpg"
+  },
+  {
+    "lesson": "short-i",
+    "word": "gift",
+    "image": "assets/short-i-11.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "cot",
+    "image": "assets/short-o-01.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "stop",
+    "image": "assets/short-o-02.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "box",
+    "image": "assets/short-o-03.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "pond",
+    "image": "assets/short-o-04.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "sock",
+    "image": "assets/short-o-05.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "hop",
+    "image": "assets/short-o-06.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "pot",
+    "image": "assets/short-o-07.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "lock",
+    "image": "assets/short-o-08.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "frog",
+    "image": "assets/short-o-09.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "rod",
+    "image": "assets/short-o-10.jpg"
+  },
+  {
+    "lesson": "short-o",
+    "word": "cob",
+    "image": "assets/short-o-11.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "bug",
+    "image": "assets/short-u-01.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "gum",
+    "image": "assets/short-u-02.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "tub",
+    "image": "assets/short-u-03.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "cut",
+    "image": "assets/short-u-04.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "sun",
+    "image": "assets/short-u-05.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "pup",
+    "image": "assets/short-u-06.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "mud",
+    "image": "assets/short-u-07.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "bus",
+    "image": "assets/short-u-08.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "duck",
+    "image": "assets/short-u-09.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "trunk",
+    "image": "assets/short-u-10.jpg"
+  },
+  {
+    "lesson": "short-u",
+    "word": "chest",
+    "image": "assets/short-u-11.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "pen",
+    "image": "assets/short-e-01.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "well",
+    "image": "assets/short-e-02.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "pet",
+    "image": "assets/short-e-03.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "red",
+    "image": "assets/short-e-04.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "web",
+    "image": "assets/short-e-05.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "egg",
+    "image": "assets/short-e-06.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "belt",
+    "image": "assets/short-e-07.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "bell",
+    "image": "assets/short-e-09.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "jet",
+    "image": "assets/short-e-10.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "hen",
+    "image": "assets/short-e-11.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "vest",
+    "image": "assets/short-e-12.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "sled",
+    "image": "assets/short-e-13.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "tent",
+    "image": "assets/short-e-14.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "dress",
+    "image": "assets/short-e-15.jpg"
+  },
+  {
+    "lesson": "short-e",
+    "word": "leg",
+    "image": "assets/short-e-16.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "cake",
+    "image": "assets/long-a-01.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "train",
+    "image": "assets/long-a-02.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "pay",
+    "image": "assets/long-a-03.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "sail",
+    "image": "assets/long-a-04.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "plate",
+    "image": "assets/long-a-05.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "scale",
+    "image": "assets/long-a-06.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "rain",
+    "image": "assets/long-a-07.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "jay",
+    "image": "assets/long-a-08.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "mail",
+    "image": "assets/long-a-09.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "rake",
+    "image": "assets/long-a-10.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "game",
+    "image": "assets/long-a-11.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "stage",
+    "image": "assets/long-a-12.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "hay",
+    "image": "assets/long-a-13.jpg"
+  },
+  {
+    "lesson": "long-a",
+    "word": "gate",
+    "image": "assets/long-a-14.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "five",
+    "image": "assets/long-i-01.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "lime",
+    "image": "assets/long-i-02.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "knight",
+    "image": "assets/long-i-03.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "pie",
+    "image": "assets/long-i-04.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "bike",
+    "image": "assets/long-i-05.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "rind",
+    "image": "assets/long-i-06.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "smile",
+    "image": "assets/long-i-07.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "slide",
+    "image": "assets/long-i-08.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "tie",
+    "image": "assets/long-i-09.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "light",
+    "image": "assets/long-i-10.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "wind",
+    "image": "assets/long-i-11.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "rice",
+    "image": "assets/long-i-12.jpg"
+  },
+  {
+    "lesson": "long-i",
+    "word": "pine",
+    "image": "assets/long-i-13.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "rope",
+    "image": "assets/long-o-01.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "toad",
+    "image": "assets/long-o-02.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "globe",
+    "image": "assets/long-o-03.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "bowl",
+    "image": "assets/long-o-04.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "toe",
+    "image": "assets/long-o-05.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "cone",
+    "image": "assets/long-o-06.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "boat",
+    "image": "assets/long-o-07.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "snow",
+    "image": "assets/long-o-08.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "hoe",
+    "image": "assets/long-o-09.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "mow",
+    "image": "assets/long-o-10.jpg"
+  },
+  {
+    "lesson": "long-o",
+    "word": "smoke",
+    "image": "assets/long-o-11.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "dune",
+    "image": "assets/long-u-01.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "glue",
+    "image": "assets/long-u-02.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "tube",
+    "image": "assets/long-u-03.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "June",
+    "image": "assets/long-u-04.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "fruit",
+    "image": "assets/long-u-05.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "tune",
+    "image": "assets/long-u-06.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "suit",
+    "image": "assets/long-u-07.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "blue",
+    "image": "assets/long-u-08.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "mule",
+    "image": "assets/long-u-09.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "cube",
+    "image": "assets/long-u-10.jpg"
+  },
+  {
+    "lesson": "long-u",
+    "word": "flute",
+    "image": "assets/long-u-11.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "bean",
+    "image": "assets/long-e-01.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "leaf",
+    "image": "assets/long-e-02.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "me",
+    "image": "assets/long-e-03.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "peach",
+    "image": "assets/long-e-04.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "bee",
+    "image": "assets/long-e-05.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "wheel",
+    "image": "assets/long-e-06.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "leaf",
+    "image": "assets/long-e-07.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "seat",
+    "image": "assets/long-e-08.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "feet",
+    "image": "assets/long-e-09.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "seed",
+    "image": "assets/long-e-10.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "beak",
+    "image": "assets/long-e-11.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "knee",
+    "image": "assets/long-e-12.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "seal",
+    "image": "assets/long-e-13.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "beach",
+    "image": "assets/long-e-14.jpg"
+  },
+  {
+    "lesson": "long-e",
+    "word": "team",
+    "image": "assets/long-e-15.jpg"
+  }
+]
