@@ -117,13 +117,59 @@ long:{title:'EXAM 2 · LONG VOWELS',sections:[
 {n:28,prompt:'What is another word for house?',type:'text',ans:'home'}]}
 ]}
 };
-let activeExam=null;
-function startExam(type){activeExam=type;const exam=examData[type];let html=`<h3>${exam.title}</h3><p class="small">Complete the sections in the same order as the teacher's exam. The correct responses follow the teacher's handwritten marks.</p>`;exam.sections.forEach((sec,si)=>{html+=`<div class="exam-section"><h3>${sec.title}</h3><p class="small">${sec.instruction}</p>${sec.wordbox?`<p><b>WORD BOX:</b> ${sec.wordbox.map(w=>w.toUpperCase()).join(' · ')}</p>`:''}`;sec.items.forEach((q,qi)=>{if(q.type==='pictureWordBox')q.opts=sec.wordbox;html+=`<div class="exam-card" data-si="${si}" data-qi="${qi}"><h4>${q.n}. ${q.prompt||''}</h4>${q.pic?`<img class="exam-pic" src="${imageForWord(q.pic)}" alt="${q.pic}">`:''}`;if(q.opts&&q.type!=='meaning'){html+=`<div class="exam-options">${q.opts.map((o,oi)=>`<button type="button" data-opt="${oi}" onclick="selectExamOption(this)">${o.toUpperCase()}</button>`).join('')}</div>`}if(q.type==='multi')html+=`<p class="small">Select all that apply.</p>`;if(['pictureWrite','pictureWordBox','choiceWrite','text','meaning'].includes(q.type))html+=`<label class="small" for="ans-${si}-${qi}">Write your answer:</label><input class="exam-input" id="ans-${si}-${qi}" autocomplete="off" autocapitalize="off">`;if(q.type==='meaning')html+=`<p class="small">Choose the correct meaning:</p><div class="exam-options">${q.opts.map((o,oi)=>`<button type="button" data-meaning="${oi}" onclick="selectExamOption(this)">${String.fromCharCode(97+oi)}) ${o}</button>`).join('')}</div>`;html+=`<div class="exam-feedback" aria-live="polite"></div></div>`});html+='</div>'});html+=`<div class="controls"><button class="primary" onclick="checkExam()">Check answers</button><button onclick="startExam('${type}')">Start again</button><button onclick="show('home')">Home</button></div><div id="examResult" class="feedback"></div>`;document.getElementById('examArea').innerHTML=html;document.getElementById('examArea').scrollIntoView({behavior:'smooth'})}
+let activeExam=null,examQueue=[],examIndex=0,examScore=0,examLocked=false;
+function startExam(type){
+ activeExam=type;const exam=examData[type];
+ examQueue=[];exam.sections.forEach((sec,si)=>sec.items.forEach((q,qi)=>examQueue.push({sec,si,q,qi})));
+ examIndex=0;examScore=0;examLocked=false;show('exam');renderExamQuestion();
+}
+function renderExamQuestion(){
+ const area=document.getElementById('examArea'),entry=examQueue[examIndex],q=entry.q,sec=entry.sec,si=entry.si,qi=entry.qi;
+ if(!entry){return renderExamResult()}
+ if(q.type==='pictureWordBox')q.opts=sec.wordbox;
+ let html=`<h3>${examData[activeExam].title}</h3>
+ <p class="small">Pregunta ${examIndex+1} de ${examQueue.length} · ${sec.title}</p>
+ <div class="bar"><i style="width:${(examIndex/examQueue.length*100)}%"></i></div>
+ <div class="exam-section"><h3>${sec.title}</h3><p class="small">${sec.instruction}</p>${sec.wordbox?`<p><b>WORD BOX:</b> ${sec.wordbox.map(w=>w.toUpperCase()).join(' · ')}</p>`:''}
+ <div class="exam-card" id="activeExamCard"><h4>${q.n}. ${q.prompt||''}</h4>${q.pic?`<img class="exam-pic" src="${imageForWord(q.pic)}" alt="Original workbook picture for ${q.pic}">`:''}`;
+ if(q.opts&&q.type!=='meaning')html+=`<div class="exam-options">${q.opts.map((o,oi)=>`<button type="button" data-opt="${oi}" onclick="selectExamOption(this)">${o.toUpperCase()}</button>`).join('')}</div>`;
+ if(q.type==='multi')html+='<p class="small">Select all that apply.</p>';
+ if(['pictureWrite','pictureWordBox','choiceWrite','text','meaning'].includes(q.type))html+=`<label class="small" for="activeExamInput">Write your answer:</label><input class="exam-input" id="activeExamInput" autocomplete="off" autocapitalize="off">`;
+ if(q.type==='meaning')html+=`<p class="small">Choose the correct meaning:</p><div class="exam-options">${q.opts.map((o,oi)=>`<button type="button" data-meaning="${oi}" onclick="selectExamOption(this)">${String.fromCharCode(97+oi)}) ${o}</button>`).join('')}</div>`;
+ html+=`<div id="activeExamFeedback" class="exam-feedback" aria-live="polite"></div>
+ <div class="controls"><button id="examCheckBtn" class="primary" onclick="checkCurrentExamAnswer()">Check answer</button><button id="examNextBtn" class="primary hidden" onclick="nextExamQuestion()">Next question</button><button onclick="show('home')">Exit exam</button></div></div></div>`;
+ area.innerHTML=html;area.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function imageForWord(word){const item=data.find(x=>x.word.toLowerCase()===word.toLowerCase());return item?item.image:''}
-function selectExamOption(btn){const card=btn.closest('.exam-card');if(btn.dataset.opt!==undefined){if(btn.closest('.exam-options').querySelectorAll('[data-opt]').length&&card.querySelector('input')){card.querySelectorAll('[data-opt]').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');const input=card.querySelector('input');if(input)input.value=btn.textContent.trim().toLowerCase()}else{btn.classList.toggle('selected')}}else if(btn.dataset.meaning!==undefined){card.querySelectorAll('[data-meaning]').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}}
-function norm(v){return (v||'').trim().toLowerCase().replace(/\s+/g,' ')}
-function checkExam(){const exam=examData[activeExam];let total=0,correct=0;exam.sections.forEach((sec,si)=>sec.items.forEach((q,qi)=>{total++;const card=document.querySelector(`.exam-card[data-si="${si}"][data-qi="${qi}"]`);let ok=false;if(q.type==='multi'){const chosen=[...card.querySelectorAll('[data-opt].selected')].map(b=>b.textContent.trim().toLowerCase());ok=chosen.length===q.ans.length&&q.ans.every(a=>chosen.includes(a))}else if(q.type==='choice'){const selected=card.querySelector('[data-opt].selected');ok=!!selected&&norm(selected.textContent)===norm(q.ans)}else if(q.type==='meaning'){const selected=card.querySelector('[data-meaning].selected');const typed=card.querySelector('input');ok=!!selected&&Number(selected.dataset.meaning)===q.meaning&&norm(typed.value)===norm(q.ans)}else{const typed=card.querySelector('input');ok=!!typed&&norm(typed.value)===norm(q.ans);if(q.opts&&card.querySelector('[data-opt]')){const selected=card.querySelector('[data-opt].selected');ok=ok&&!!selected&&norm(selected.textContent)===norm(q.ans)}}if(ok)correct++;const fb=card.querySelector('.exam-feedback');fb.className='exam-feedback '+(ok?'good':'bad');fb.textContent=ok?'Correct!':'Review this one. Correct answer: '+(Array.isArray(q.ans)?q.ans.join(', '):q.ans)+(q.type==='meaning'?' — '+q.opts[q.meaning]:'')}));const result=document.getElementById('examResult');result.className='feedback '+(correct===total?'good':'bad');result.textContent=`You got ${correct} of ${total} questions correct. ${correct===total?'Excellent work!':'Review the corrections and try again.'}`}
-
+function selectExamOption(btn){
+ if(examLocked)return;
+ const card=btn.closest('.exam-card');
+ if(btn.dataset.opt!==undefined){
+  if(activeExamItem().q.type==='multi'){btn.classList.toggle('selected')}
+  else{card.querySelectorAll('[data-opt]').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');const input=card.querySelector('input');if(input)input.value=btn.textContent.trim().toLowerCase()}
+ }else if(btn.dataset.meaning!==undefined){card.querySelectorAll('[data-meaning]').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}
+}
+function activeExamItem(){return examQueue[examIndex]}
+function norm(v){return (v||'').trim().toLowerCase().replace(/\\s+/g,' ')}
+function checkCurrentExamAnswer(){
+ if(examLocked)return;const q=activeExamItem().q,card=document.getElementById('activeExamCard');let ok=false;
+ if(q.type==='multi'){const chosen=[...card.querySelectorAll('[data-opt].selected')].map(b=>b.textContent.trim().toLowerCase());ok=chosen.length===q.ans.length&&q.ans.every(a=>chosen.includes(a))}
+ else if(q.type==='choice'){const selected=card.querySelector('[data-opt].selected');ok=!!selected&&norm(selected.textContent)===norm(q.ans)}
+ else if(q.type==='meaning'){const selected=card.querySelector('[data-meaning].selected'),typed=card.querySelector('input');ok=!!selected&&Number(selected.dataset.meaning)===q.meaning&&norm(typed.value)===norm(q.ans)}
+ else{const typed=card.querySelector('input');ok=!!typed&&norm(typed.value)===norm(q.ans);if(q.opts&&card.querySelector('[data-opt]')){const selected=card.querySelector('[data-opt].selected');ok=ok&&!!selected&&norm(selected.textContent)===norm(q.ans)}}
+ examLocked=true;if(ok)examScore++;
+ const fb=document.getElementById('activeExamFeedback');fb.className='exam-feedback '+(ok?'good':'bad');
+ fb.textContent=ok?'Correct!':('Not quite. Correct answer: '+(Array.isArray(q.ans)?q.ans.join(', '):q.ans)+(q.type==='meaning'?' — '+q.opts[q.meaning]:''));
+ card.querySelectorAll('button').forEach(b=>{if(b.id!=='examCheckBtn'&&b.id!=='examNextBtn')b.disabled=true});
+ document.getElementById('examCheckBtn').classList.add('hidden');
+ const next=document.getElementById('examNextBtn');next.classList.remove('hidden');next.textContent=examIndex===examQueue.length-1?'See results':'Next question';
+}
+function nextExamQuestion(){if(!examLocked)return;examIndex++;examLocked=false;if(examIndex>=examQueue.length)renderExamResult();else renderExamQuestion()}
+function renderExamResult(){
+ const area=document.getElementById('examArea'),total=examQueue.length,pct=Math.round(examScore/total*100);
+ area.innerHTML=`<h3>${examData[activeExam].title} · Results</h3><div class="exam-section"><h2>${examScore} / ${total}</h2><p class="lead">${pct}% correct</p><p>${examScore===total?'Excellent work! You answered every question correctly.':'Review the questions you missed and try the exam again.'}</p></div><div class="controls"><button class="primary" onclick="startExam('${activeExam}')">Try again</button><button onclick="show('exam')">Choose another exam</button><button onclick="show('home')">Home</button></div>`;
+ area.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function review(){document.getElementById('reviewList').innerHTML=missed.map(i=>current[i]).map(x=>`<div class="word-card"><img src="${x.image}" alt="${x.word}"><b>${x.word}</b></div>`).join('')||'<p>No missed words in this session.</p>'}
 renderLessonButtons();
 </script></body></html>
