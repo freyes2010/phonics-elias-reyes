@@ -150,7 +150,7 @@ function selectExamOption(btn){
  }else if(btn.dataset.meaning!==undefined){card.querySelectorAll('[data-meaning]').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}
 }
 function activeExamItem(){return examQueue[examIndex]}
-function norm(v){return (v||'').trim().toLowerCase().replace(/\\s+/g,' ')}
+function norm(v){return (v||'').trim().toLowerCase().replace(/\s+/g,' ')}
 function checkCurrentExamAnswer(){
  if(examLocked)return;const q=activeExamItem().q,card=document.getElementById('activeExamCard');let ok=false;
  if(q.type==='multi'){const chosen=[...card.querySelectorAll('[data-opt].selected')].map(b=>b.textContent.trim().toLowerCase());ok=chosen.length===q.ans.length&&q.ans.every(a=>chosen.includes(a))}
